@@ -1,0 +1,20 @@
+{
+  "name": "inventory-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.oracle.OracleConnector",
+    "tasks.max": "1",
+    "database.hostname": "host.docker.internal",
+    "database.port": "1521",
+    "database.user": "c##dbzuser",
+    "database.password": "dbz123",
+    "database.dbname": "XE",
+    "database.pdb.name": "XEPDB1",
+    "topic.prefix": "darkstore",
+    "schema.include.list": "MYAPP",
+    "table.include.list": "MYAPP.INVENTORY",
+    "database.connection.adapter": "logminer",
+    "log.mining.strategy": "online_catalog",
+    "schema.history.internal.kafka.bootstrap.servers": "kafka:29092",
+    "schema.history.internal.kafka.topic": "schema-changes.darkstore"
+  }
+}
